@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="hamo.closet — 내가 무엇을 입던, 아무렴 어때.">
+<title>hamo.closet — 아무렴 어때.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --white:#fffdf9;
+  --pink:#f6c8d8;
+  --pink-deep:#e9a9c0;
+  --mint:#c8e8dc;
+  --mint-deep:#8fc9b3;
+  --yellow:#f7e5a6;
+  --yellow-deep:#e7cb6d;
+  --brown:#705447;
+  --brown-dark:#40312b;
+  --line:#eadfd7;
+  --soft:#f8f2ed;
+  --shadow:0 18px 50px rgba(91,68,56,.10);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans KR","DM Sans",sans-serif;
+  background:var(--white);
+  color:var(--brown-dark);
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{display:block;width:100%}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+
+/* =========================
+   CLOSET OPENING
+========================= */
+.closet-intro{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#f7f1ec;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  transition:visibility .2s 1.55s;
+}
+.closet-door{
+  position:relative;
+  height:100%;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.6),transparent 30%),
+    #e9dfd6;
+  border:1px solid rgba(112,84,71,.15);
+  transition:transform 1.45s cubic-bezier(.77,0,.18,1);
+}
+.closet-door.left{border-right:5px solid #d6c5ba}
+.closet-door.right{border-left:5px solid #d6c5ba}
+.closet-intro.open .left{transform:translateX(-100%)}
+.closet-intro.open .right{transform:translateX(100%)}
+.closet-intro.open{visibility:hidden}
+
+.door-label{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(38px,7vw,92px);
+  font-weight:700;
+  letter-spacing:-.06em;
+  color:var(--brown);
+  opacity:.92;
+}
+.left .door-label{right:8%}
+.right .door-label{left:8%}
+
+.door-handle{
+  position:absolute;
+  top:50%;
+  width:13px;
+  height:90px;
+  border-radius:20px;
+  background:var(--brown);
+  transform:translateY(-50%);
+  box-shadow:0 8px 18px rgba(64,49,43,.18);
+}
+.left .door-handle{right:18px}
+.right .door-handle{left:18px}
+
+.intro-center{
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  transition:opacity .35s ease;
+}
+.closet-intro.open .intro-center{opacity:0}
+.intro-center .mini{font-size:11px;letter-spacing:.18em;margin-bottom:13px}
+.intro-logo{
+  font-family:"DM Sans",sans-serif;
+  font-weight:700;
+  font-size:clamp(28px,5vw,62px);
+  letter-spacing:-.07em;
+}
+.intro-logo b{font-weight:700}
+.intro-center p{
+  margin-top:15px;
+  font-family:"Gaegu",cursive;
+  font-size:22px;
+  color:var(--brown);
+}
+.intro-loading{
+  margin:26px auto 0;
+  width:120px;height:2px;
+  background:#ddcfc5;
+  overflow:hidden;
+}
+.intro-loading::after{
+  content:"";
+  display:block;
+  width:45%;
+  height:100%;
+  background:var(--brown);
+  animation:load 1.3s ease-in-out infinite;
+}
+@keyframes load{
+  from{transform:translateX(-120%)}
+  to{transform:translateX(340%)}
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  z-index:1000;
+  padding:22px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,253,249,.78);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:.35s ease;
+}
+header.scrolled{
+  border-color:var(--line);
+  padding-top:15px;
+  padding-bottom:15px;
+}
+.logo{
+  font-family:"DM Sans",sans-serif;
+  font-weight:700;
+  font-size:25px;
+  letter-spacing:-.07em;
+}
+.logo-dot{color:var(--pink-deep)}
+nav{
+  display:flex;
+  gap:30px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.05em;
+}
+nav a{position:relative}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-6px;
+  width:0;height:2px;
+  background:var(--brown);
+  transition:.3s;
+}
+nav a:hover::after{width:100%}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.header-pill{
+  padding:8px 12px;
+  border-radius:100px;
+  font-size:10px;
+  font-weight:600;
+}
+.pink{background:var(--pink)}
+.mint{background:var(--mint)}
+.yellow{background:var(--yellow)}
+.brown{background:var(--brown);color:#fff}
+.menu-btn{display:none;font-size:25px}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+  min-height:100vh;
+  padding:145px 6% 70px;
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  gap:50px;
+  align-items:center;
+  background:
+    radial-gradient(circle at 18% 20%,rgba(246,200,216,.45),transparent 25%),
+    radial-gradient(circle at 90% 80%,rgba(200,232,220,.5),transparent 24%),
+    var(--white);
+}
+.hero-copy{max-width:690px}
+.sticker{
+  display:inline-block;
+  padding:9px 15px;
+  border-radius:100px;
+  background:var(--yellow);
+  font-size:10px;
+  font-weight:700;
+  transform:rotate(-2deg);
+}
+.hero h1{
+  margin-top:25px;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(66px,9.8vw,155px);
+  line-height:.78;
+  letter-spacing:-.095em;
+  font-weight:700;
+}
+.hero h1 .pink-text{color:var(--pink-deep)}
+.hero h1 .mint-text{color:var(--mint-deep)}
+.hero-korean{
+  margin-top:32px;
+  font-family:"Gaegu",cursive;
+  font-size:clamp(24px,3vw,38px);
+  color:var(--brown);
+}
+.hero-desc{
+  max-width:500px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:2;
+  color:#806d62;
+}
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:30px;
+}
+.cta{
+  padding:14px 21px;
+  border-radius:100px;
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
+}
+.cta:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(112,84,71,.13)}
+.hero-visual{
+  position:relative;
+  min-height:590px;
+}
+.hero-photo{
+  position:absolute;
+  inset:0 4% 0 10%;
+  overflow:hidden;
+  border-radius:190px 190px 24px 24px;
+  box-shadow:var(--shadow);
+  transform:rotate(2deg);
+}
+.hero-photo img{height:100%;object-fit:cover}
+.hero-card{
+  position:absolute;
+  z-index:2;
+  left:0;
+  bottom:55px;
+  width:190px;
+  padding:18px;
+  background:var(--pink);
+  border-radius:20px;
+  transform:rotate(-5deg);
+  box-shadow:var(--shadow);
+}
+.hero-card small{font-size:9px;font-weight:700;letter-spacing:.08em}
+.hero-card strong{
+  display:block;
+  margin-top:7px;
+  font-size:20px;
+  letter-spacing:-.05em;
+}
+.hero-card span{
+  display:block;
+  margin-top:8px;
+  font-family:"Gaegu",cursive;
+  font-size:18px;
+}
+.hero-badge{
+  position:absolute;
+  top:20px;
+  right:0;
+  width:95px;height:95px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--mint);
+  font-family:"Gaegu",cursive;
+  font-size:18px;
+  text-align:center;
+  transform:rotate(8deg);
+}
+
+/* =========================
+   TICKER
+========================= */
+.ticker{
+  overflow:hidden;
+  white-space:nowrap;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#fff;
+}
+.ticker-track{
+  display:inline-flex;
+  gap:38px;
+  padding:15px 0;
+  animation:ticker 23s linear infinite;
+}
+.ticker span{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.ticker .heart{color:var(--pink-deep)}
+@keyframes ticker{
+  to{transform:translateX(-50%)}
+}
+
+/* =========================
+   COMMON
+========================= */
+section{padding:120px 6%}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:45px;
+}
+.section-title{
+  font-size:clamp(42px,7vw,85px);
+  font-weight:700;
+  letter-spacing:-.08em;
+  line-height:.9;
+}
+.section-title span{color:var(--pink-deep)}
+.section-sub{
+  font-family:"Gaegu",cursive;
+  font-size:22px;
+  color:#806d62;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(45px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.active{opacity:1;transform:none}
+
+/* =========================
+   CATEGORY
+========================= */
+.category-wrap{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+.category{
+  min-height:155px;
+  border-radius:25px;
+  padding:22px;
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+}
+.category:hover{transform:translateY(-6px)}
+.category:nth-child(1){background:var(--pink)}
+.category:nth-child(2){background:var(--mint)}
+.category:nth-child(3){background:var(--yellow)}
+.category:nth-child(4){background:#e7d7cf}
+.category h3{
+  font-size:25px;
+  letter-spacing:-.06em;
+}
+.category p{
+  margin-top:8px;
+  font-size:10px;
+  color:#6e5c52;
+}
+.category span{
+  position:absolute;
+  right:18px;
+  bottom:10px;
+  font-size:60px;
+  opacity:.14;
+  font-weight:700;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.product{cursor:pointer}
+.product-photo{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:.78;
+  border-radius:18px;
+  background:#eee6df;
+}
+.product-photo img{
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s ease;
+}
+.product:hover .product-photo img{transform:scale(1.06)}
+.product-tag{
+  position:absolute;
+  z-index:2;
+  top:12px;left:12px;
+  padding:7px 10px;
+  border-radius:100px;
+  font-size:8px;
+  font-weight:700;
+}
+.tag-pink{background:var(--pink)}
+.tag-mint{background:var(--mint)}
+.tag-yellow{background:var(--yellow)}
+.product-info{padding:14px 4px}
+.product-name{font-size:12px;font-weight:700}
+.product-desc{margin-top:4px;font-size:9px;color:#8d796d}
+.product-price{margin-top:10px;font-size:11px;font-weight:700}
+.product-price del{margin-left:6px;color:#aaa;font-weight:400}
+
+/* =========================
+   ABOUT
+========================= */
+.about{
+  background:
+    radial-gradient(circle at 5% 10%,rgba(246,200,216,.42),transparent 20%),
+    radial-gradient(circle at 95% 80%,rgba(200,232,220,.45),transparent 25%),
+    var(--soft);
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:70px;
+  align-items:start;
+}
+.about-title{
+  position:sticky;
+  top:120px;
+}
+.about-title .tiny{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.13em;
+}
+.about-title h2{
+  margin-top:15px;
+  font-size:clamp(55px,8vw,105px);
+  line-height:.78;
+  letter-spacing:-.09em;
+}
+.about-title .quote{
+  margin-top:25px;
+  font-family:"Gaegu",cursive;
+  font-size:30px;
+  color:var(--brown);
+}
+.about-copy{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+}
+.about-card{
+  padding:28px;
+  border-radius:25px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 12px 35px rgba(112,84,71,.05);
+}
+.about-card:nth-child(2){background:var(--mint)}
+.about-card:nth-child(3){background:var(--yellow)}
+.about-card:nth-child(4){background:var(--pink)}
+.about-card h3{
+  font-size:19px;
+  letter-spacing:-.04em;
+}
+.about-card .ko{
+  margin-top:15px;
+  font-size:13px;
+  line-height:2.05;
+}
+.about-card .jp{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed rgba(112,84,71,.22);
+  font-size:11px;
+  line-height:2;
+  color:#806d62;
+}
+.about-sign{
+  font-family:"Gaegu",cursive;
+  font-size:32px;
+  text-align:right;
+  color:var(--brown);
+}
+
+/* =========================
+   SIZE MESSAGE
+========================= */
+.size-banner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:center;
+  padding:65px 6%;
+  background:var(--brown);
+  color:#fff;
+}
+.size-banner h2{
+  font-size:clamp(40px,6vw,72px);
+  line-height:.9;
+  letter-spacing:-.08em;
+}
+.size-banner p{
+  font-size:12px;
+  line-height:2;
+  color:#eee3dc;
+}
+.size-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:18px;
+}
+.size{
+  padding:8px 12px;
+  border-radius:100px;
+  font-size:9px;
+  font-weight:700;
+  color:var(--brown-dark);
+}
+.size:nth-child(1),.size:nth-child(5){background:var(--pink)}
+.size:nth-child(2),.size:nth-child(6){background:var(--mint)}
+.size:nth-child(3){background:var(--yellow)}
+.size:nth-child(4){background:#e7d7cf}
+
+/* =========================
+   LOOKBOOK
+========================= */
+.lookbook-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:15px;
+}
+.look{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+}
+.look.tall{grid-row:span 2}
+.look img{
+  width:100%;
+  height:100%;
+  min-height:320px;
+  object-fit:cover;
+  transition:transform 1s ease;
+}
+.look:hover img{transform:scale(1.05)}
+.look-caption{
+  position:absolute;
+  left:18px;bottom:18px;
+  padding:12px 16px;
+  background:rgba(255,253,249,.9);
+  border-radius:14px;
+  backdrop-filter:blur(8px);
+}
+.look-caption strong{font-size:13px}
+.look-caption small{display:block;margin-top:3px;font-size:9px;color:#806d62}
+
+/* =========================
+   NEWSLETTER
+========================= */
+.newsletter{
+  text-align:center;
+  background:var(--yellow);
+}
+.newsletter h2{
+  font-size:clamp(42px,7vw,82px);
+  letter-spacing:-.09em;
+  line-height:.9;
+}
+.newsletter p{
+  margin:20px auto 25px;
+  max-width:470px;
+  font-size:11px;
+  line-height:1.9;
+  color:#766257;
+}
+.news-form{
+  max-width:470px;
+  margin:auto;
+  display:flex;
+  gap:7px;
+}
+.news-form input{
+  flex:1;
+  min-width:0;
+  border:1px solid rgba(112,84,71,.25);
+  border-radius:100px;
+  padding:15px 18px;
+  background:rgba(255,255,255,.7);
+  outline:none;
+}
+.news-form button{
+  padding:15px 22px;
+  border-radius:100px;
+  background:var(--brown);
+  color:white;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  padding:75px 6% 28px;
+  background:#fff;
+  border-top:1px solid var(--line);
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  gap:40px;
+}
+.footer-logo{
+  font-size:clamp(50px,8vw,105px);
+  font-weight:700;
+  letter-spacing:-.09em;
+  line-height:.8;
+}
+.footer-logo .dot{color:var(--pink-deep)}
+.footer-links{
+  display:flex;
+  gap:65px;
+}
+.footer-col h4{
+  margin-bottom:14px;
+  font-size:9px;
+  color:#9a887c;
+  letter-spacing:.12em;
+}
+.footer-col a{
+  display:block;
+  margin-bottom:8px;
+  font-size:11px;
+}
+.footer-bottom{
+  margin-top:65px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font-size:9px;
+  color:#a08d81;
+}
+
+/* =========================
+   MOBILE
+========================= */
+.mobile-nav{
+  position:fixed;
+  inset:0;
+  z-index:900;
+  background:var(--white);
+  display:none;
+  padding:120px 30px 30px;
+}
+.mobile-nav.open{display:block}
+.mobile-nav a{
+  display:block;
+  font-size:38px;
+  font-weight:700;
+  letter-spacing:-.08em;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+.mobile-nav .mini{
+  margin-top:25px;
+  font-family:"Gaegu",cursive;
+  font-size:25px;
+}
+@media(max-width:950px){
+  nav,.header-actions{display:none}
+  .menu-btn{display:block}
+  .hero{
+    grid-template-columns:1fr;
+    padding-top:130px;
+  }
+  .hero-visual{min-height:560px}
+  .category-wrap,.products{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .about-title{position:static}
+  .size-banner{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  section{padding:85px 5%}
+  header{padding:17px 5%}
+  .hero{
+    padding:115px 5% 55px;
+    gap:20px;
+  }
+  .hero h1{font-size:78px}
+  .hero-visual{min-height:430px}
+  .hero-photo{inset:0 3% 0 7%}
+  .hero-card{width:155px;bottom:20px}
+  .hero-badge{width:78px;height:78px;font-size:15px}
+  .category-wrap,.products{gap:9px}
+  .category{min-height:130px;padding:17px}
+  .category h3{font-size:19px}
+  .product-name{font-size:10px}
+  .product-desc{font-size:8px}
+  .about-card{padding:22px}
+  .lookbook-grid{grid-template-columns:1fr}
+  .look.tall{grid-row:auto}
+  .look img{min-height:430px}
+  .news-form{flex-direction:column}
+  .footer-top{flex-direction:column}
+  .footer-links{gap:35px;flex-wrap:wrap}
+  .footer-bottom{flex-direction:column}
+}
+
+/* ==================================================
+   FUNCTIONAL SHOP UI
+================================================== */
+
+.language-label{
+  display:inline-block;
+  margin-top:16px;
+  padding:6px 10px;
+  border-radius:100px;
+  background:#f2e9e3;
+  color:var(--brown);
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+
+.view-product{
+  margin-top:12px;
+  padding:8px 11px;
+  border-radius:100px;
+  background:#f7f1ec;
+  color:var(--brown);
+  font-size:8px;
+  font-weight:700;
+  transition:.25s;
+}
+.view-product:hover{background:var(--brown);color:white;}
+
+.product-photo{position:relative;}
+.quick-add{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:rgba(255,253,249,.94);
+  color:var(--brown);
+  font-size:22px;
+  box-shadow:0 8px 20px rgba(64,49,43,.12);
+  opacity:0;
+  transform:translateY(8px);
+  transition:.25s;
+}
+.product:hover .quick-add,
+.quick-add:focus{opacity:1;transform:none;}
+
+.search-overlay{
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  background:rgba(64,49,43,.38);
+  backdrop-filter:blur(12px);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:100px 20px 30px;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.search-overlay.open{opacity:1;visibility:visible;}
+.search-panel{
+  position:relative;
+  width:min(760px,100%);
+  max-height:80vh;
+  overflow:auto;
+  background:var(--white);
+  border-radius:30px;
+  padding:35px;
+  box-shadow:0 30px 90px rgba(64,49,43,.22);
+}
+.overlay-kicker{
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:#9b8678;
+}
+.search-panel h2{
+  margin-top:12px;
+  font-size:34px;
+  letter-spacing:-.06em;
+}
+.search-panel>p{
+  margin-top:6px;
+  font-size:11px;
+  color:#8a7669;
+}
+.overlay-close{
+  position:absolute;
+  top:18px;
+  right:20px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#f3ebe5;
+  font-size:24px;
+  line-height:1;
+  z-index:5;
+}
+.search-field{
+  display:flex;
+  gap:8px;
+  margin-top:24px;
+}
+.search-field input{
+  flex:1;
+  min-width:0;
+  padding:15px 18px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  outline:none;
+  background:white;
+}
+.search-field button{
+  padding:0 20px;
+  border-radius:100px;
+  background:var(--mint);
+  font-size:10px;
+  font-weight:700;
+}
+.search-results{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+.search-result{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:10px;
+  border-radius:18px;
+  background:#faf5f0;
+  cursor:pointer;
+}
+.search-result img{
+  width:72px;
+  height:88px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.search-result strong{
+  display:block;
+  font-size:11px;
+}
+.search-result span{
+  display:block;
+  margin-top:5px;
+  font-size:9px;
+  color:#8b776b;
+}
+.search-no-result{
+  grid-column:1/-1;
+  padding:25px;
+  text-align:center;
+  color:#8b776b;
+  font-size:11px;
+}
+
+.drawer-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:4500;
+  background:rgba(64,49,43,.25);
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.drawer-backdrop.open{opacity:1;visibility:visible;}
+
+.cart-drawer{
+  position:fixed;
+  z-index:5001;
+  top:0;
+  right:0;
+  width:min(440px,92vw);
+  height:100vh;
+  background:var(--white);
+  transform:translateX(105%);
+  transition:transform .45s cubic-bezier(.77,0,.18,1);
+  box-shadow:-25px 0 70px rgba(64,49,43,.15);
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+}
+.cart-drawer.open{transform:none;}
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  border-bottom:1px solid var(--line);
+  padding-bottom:20px;
+}
+.drawer-kicker{
+  font-size:8px;
+  letter-spacing:.16em;
+  font-weight:700;
+  color:#9b8678;
+}
+.drawer-head h2{
+  margin-top:7px;
+  font-size:30px;
+  letter-spacing:-.07em;
+}
+.cart-items{
+  flex:1;
+  overflow:auto;
+  padding:18px 0;
+}
+.cart-item{
+  display:grid;
+  grid-template-columns:76px 1fr auto;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px dashed var(--line);
+}
+.cart-item img{
+  width:76px;
+  height:94px;
+  object-fit:cover;
+  border-radius:13px;
+}
+.cart-item-name{
+  font-size:11px;
+  font-weight:700;
+}
+.cart-item-meta{
+  margin-top:5px;
+  font-size:9px;
+  line-height:1.7;
+  color:#8a7669;
+}
+.cart-item-price{
+  margin-top:7px;
+  font-size:10px;
+  font-weight:700;
+}
+.cart-item-controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+}
+.cart-item-controls button{
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#f2e9e3;
+}
+.cart-remove{
+  color:#9c7767;
+  font-size:9px;
+  margin-top:8px;
+}
+.cart-empty{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-align:center;
+}
+.cart-empty-icon{
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--pink);
+  font-size:28px;
+}
+.cart-empty strong{font-size:12px;}
+.cart-empty span{font-size:9px;color:#8a7669;}
+.cart-footer{
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+.cart-total,.checkout-total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:10px;
+}
+.cart-total strong,.checkout-total strong{
+  font-size:20px;
+}
+.checkout-btn{
+  width:100%;
+  margin-top:14px;
+  padding:16px;
+  border-radius:100px;
+  background:var(--brown);
+  color:white;
+  font-size:10px;
+  font-weight:700;
+}
+
+.product-modal,
+.checkout-modal{
+  position:fixed;
+  inset:0;
+  z-index:5200;
+  background:rgba(64,49,43,.42);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.product-modal.open,
+.checkout-modal.open{opacity:1;visibility:visible;}
+.product-modal-card{
+  position:relative;
+  width:min(900px,100%);
+  max-height:90vh;
+  overflow:auto;
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  background:var(--white);
+  border-radius:30px;
+  box-shadow:0 35px 100px rgba(64,49,43,.22);
+}
+.product-modal-image{
+  min-height:600px;
+  background:#eee6df;
+}
+.product-modal-image img{
+  height:100%;
+  object-fit:cover;
+}
+.product-modal-info{
+  padding:45px;
+  align-self:center;
+}
+.modal-tag{
+  display:inline-block;
+  padding:7px 10px;
+  border-radius:100px;
+  background:var(--pink);
+  font-size:8px;
+  font-weight:700;
+}
+.product-modal-info h2{
+  margin-top:17px;
+  font-size:34px;
+  letter-spacing:-.06em;
+}
+.modal-desc{
+  margin-top:7px;
+  font-size:10px;
+  color:#8a7669;
+}
+.modal-price{
+  margin-top:18px;
+  font-size:22px;
+  font-weight:700;
+}
+.option-title{
+  margin-top:27px;
+  margin-bottom:9px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.size-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.size-options button{
+  min-width:42px;
+  padding:9px 11px;
+  border-radius:100px;
+  border:1px solid var(--line);
+  background:white;
+  font-size:9px;
+}
+.size-options button.selected{
+  background:var(--brown);
+  color:white;
+  border-color:var(--brown);
+}
+.quantity{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  border:1px solid var(--line);
+  border-radius:100px;
+  overflow:hidden;
+}
+.quantity button{
+  width:38px;
+  height:36px;
+}
+.quantity span{
+  min-width:34px;
+  text-align:center;
+  font-size:10px;
+  font-weight:700;
+}
+.add-cart-btn,.buy-now-btn,.place-order-btn{
+  width:100%;
+  margin-top:12px;
+  padding:15px;
+  border-radius:100px;
+  font-size:10px;
+  font-weight:700;
+}
+.add-cart-btn{background:var(--mint);}
+.buy-now-btn{background:var(--pink);}
+.checkout-card{
+  position:relative;
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--white);
+  border-radius:30px;
+  padding:38px;
+  box-shadow:0 35px 100px rgba(64,49,43,.22);
+}
+.checkout-card h2{
+  margin-top:10px;
+  font-size:42px;
+  letter-spacing:-.08em;
+}
+.checkout-sub{
+  margin-top:5px;
+  font-size:10px;
+  color:#8a7669;
+}
+.checkout-line{
+  display:grid;
+  grid-template-columns:60px 1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:10px;
+}
+.checkout-line img{
+  width:60px;
+  height:70px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.checkout-form{
+  display:grid;
+  gap:10px;
+  margin-top:20px;
+}
+.checkout-form label{
+  display:grid;
+  gap:6px;
+  font-size:9px;
+  font-weight:700;
+}
+.checkout-form input{
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  outline:none;
+}
+.place-order-btn{background:var(--brown);color:white;}
+.demo-note{
+  display:block;
+  margin-top:12px;
+  text-align:center;
+  font-size:8px;
+  color:#9b8678;
+}
+
+@media(max-width:650px){
+  .search-panel{padding:28px 20px;}
+  .search-results{grid-template-columns:1fr;}
+  .product-modal-card{grid-template-columns:1fr;}
+  .product-modal-image{min-height:330px;max-height:48vh;}
+  .product-modal-info{padding:28px 22px 25px;}
+  .product-modal-info h2{font-size:27px;}
+  .checkout-card{padding:30px 20px;}
+}
+
+
+/* ==================================================
+   CUTE BUTTON SHAPES
+   Star / Heart / Fish
+================================================== */
+
+.shape-star,
+.shape-heart,
+.shape-fish{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:
+    transform .25s ease,
+    filter .25s ease;
+}
+
+.shape-star:hover,
+.shape-heart:hover,
+.shape-fish:hover{
+  transform:translateY(-4px) rotate(-2deg);
+  filter:drop-shadow(0 8px 10px rgba(112,84,71,.14));
+}
+
+/* STAR */
+.shape-star{
+  clip-path:polygon(
+    50% 0%,
+    61% 34%,
+    98% 35%,
+    68% 56%,
+    79% 93%,
+    50% 71%,
+    21% 93%,
+    32% 56%,
+    2% 35%,
+    39% 34%
+  );
+  border-radius:0;
+  min-width:120px;
+  min-height:62px;
+  padding:18px 27px;
+}
+
+/* HEART */
+.shape-heart{
+  border-radius:0;
+  min-width:120px;
+  min-height:62px;
+  padding:18px 28px;
+  background:transparent !important;
+  color:var(--brown-dark);
+  isolation:isolate;
+}
+
+.shape-heart::before{
+  content:"";
+  position:absolute;
+  inset:8% 8%;
+  z-index:-1;
+  background:var(--pink);
+  transform:rotate(-45deg);
+  border-radius:18% 0 18% 0;
+}
+
+.shape-heart::after{
+  content:"";
+  position:absolute;
+  width:55%;
+  height:55%;
+  left:7%;
+  top:7%;
+  z-index:-1;
+  background:var(--pink);
+  border-radius:50%;
+  box-shadow:28px 0 0 var(--pink);
+}
+
+/* FISH */
+.shape-fish{
+  min-width:142px;
+  min-height:58px;
+  padding:17px 28px 17px 25px;
+  background:var(--mint);
+  border-radius:55% 48% 48% 55% / 65% 65% 65% 65%;
+  overflow:visible;
+}
+
+.shape-fish::before{
+  content:"";
+  position:absolute;
+  left:-19px;
+  top:50%;
+  width:30px;
+  height:30px;
+  background:inherit;
+  transform:translateY(-50%) rotate(45deg);
+  clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+
+.shape-fish::after{
+  content:"•";
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-54%);
+  font-size:13px;
+  color:var(--brown);
+}
+
+/* Make the text sit above decorative shapes */
+.shape-star > *,
+.shape-heart > *,
+.shape-fish > *{
+  position:relative;
+  z-index:2;
+}
+
+/* Header pills become playful shapes */
+header .header-pill{
+  border-radius:0;
+  min-width:76px;
+  min-height:42px;
+  padding:10px 18px;
+  font-size:9px;
+}
+
+header .header-pill:nth-child(1){
+  clip-path:polygon(
+    50% 0%, 61% 34%, 98% 35%, 68% 56%,
+    79% 93%, 50% 71%, 21% 93%, 32% 56%,
+    2% 35%, 39% 34%
+  );
+}
+
+header .header-pill:nth-child(2){
+  position:relative;
+  background:transparent !important;
+  isolation:isolate;
+}
+
+header .header-pill:nth-child(2)::before{
+  content:"";
+  position:absolute;
+  inset:9% 12%;
+  z-index:-1;
+  background:var(--mint);
+  transform:rotate(-45deg);
+  border-radius:18% 0 18% 0;
+}
+
+header .header-pill:nth-child(2)::after{
+  content:"";
+  position:absolute;
+  width:48%;
+  height:48%;
+  left:10%;
+  top:8%;
+  z-index:-1;
+  background:var(--mint);
+  border-radius:50%;
+  box-shadow:23px 0 0 var(--mint);
+}
+
+header .header-pill:nth-child(3){
+  border-radius:55% 48% 48% 55% / 65% 65% 65% 65%;
+  position:relative;
+  padding-left:25px;
+}
+
+header .header-pill:nth-child(3)::before{
+  content:"";
+  position:absolute;
+  left:-13px;
+  top:50%;
+  width:22px;
+  height:22px;
+  background:var(--yellow);
+  transform:translateY(-50%) rotate(45deg);
+  clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+
+/* Mobile keeps shapes compact */
+@media(max-width:650px){
+  .shape-star,
+  .shape-heart{
+    min-width:105px;
+    min-height:55px;
+    padding:15px 20px;
+  }
+
+  .shape-fish{
+    min-width:120px;
+    min-height:52px;
+    padding:14px 21px;
+  }
+
+  header .header-pill{
+    min-width:65px;
+    min-height:38px;
+    padding:8px 13px;
+  }
+}
+
+
+/* Shape overrides for functional buttons */
+.add-cart-btn.shape-fish,
+.buy-now-btn.shape-star,
+.checkout-btn.shape-heart,
+.place-order-btn.shape-star{
+  border-radius:0;
+  min-height:58px;
+  border:0;
+}
+
+.add-cart-btn.shape-fish{
+  background:var(--mint);
+}
+
+.buy-now-btn.shape-star{
+  background:var(--yellow);
+}
+
+.checkout-btn.shape-heart{
+  background:transparent;
+  color:var(--brown-dark);
+}
+
+.place-order-btn.shape-star{
+  background:var(--pink);
+  color:var(--brown-dark);
+}
+
+</style>
+</head>
+
+<body class="locked">
+
+<!-- =========================
+     CLOSET OPENING
+========================= -->
+<div class="closet-intro" id="closetIntro">
+  <div class="closet-door left">
+    <div class="door-label">HAMO</div>
+    <div class="door-handle"></div>
+  </div>
+
+  <div class="closet-door right">
+    <div class="door-label">CLOSET</div>
+    <div class="door-handle"></div>
+  </div>
+
+  <div class="intro-center">
+    <div class="mini">WELCOME TO YOUR CLOSET</div>
+    <div class="intro-logo">hamo<span style="color:#e9a9c0">.</span>closet</div>
+    <p>내가 무엇을 입던, 아무렴 어때.</p>
+    <div class="intro-loading"></div>
+  </div>
+</div>
+
+<header id="header">
+  <a href="#" class="logo">hamo<span class="logo-dot">.</span>closet</a>
+
+  <nav>
+    <a href="#new">NEW</a>
+    <a href="#shop">SHOP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#lookbook">LOOKBOOK</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="header-pill pink" id="langBtn" type="button">KR / JP</button>
+    <button class="header-pill mint" id="searchBtn" type="button">SEARCH</button>
+    <button class="header-pill yellow" id="cartBtn" type="button">CART <span id="cartCount">0</span></button>
+  </div>
+
+  <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#new">NEW</a>
+  <a href="#shop">SHOP</a>
+  <a href="#about">ABOUT</a>
+  <a href="#lookbook">LOOKBOOK</a>
+  <div class="mini">남의 시선은 아무렴 어때.</div>
+</div>
+
+<!-- =========================
+     HERO
+========================= -->
+<main>
+
+<section class="hero">
+  <div class="hero-copy reveal">
+    <span class="sticker">KOREA · EVERYDAY CLOSET</span>
+
+    <h1>
+      WEAR<br>
+      <span class="pink-text">WHAT</span><br>
+      <span class="mint-text">YOU</span> LOVE.
+    </h1>
+
+    <div class="hero-korean">
+      내가 무엇을 입던, 아무렴 어때.
+    </div>
+
+    <p class="hero-desc">
+      좋아하는 옷을 좋아하는 방식으로.
+      사이즈와 시선의 기준을 넘어,
+      나다운 스타일을 자유롭게 선택하는
+      hamo.closet의 옷장입니다.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#new" class="cta pink">NEW ARRIVALS →</a>
+      <a href="#about" class="cta mint">ABOUT HAMO →</a>
+      <a href="#lookbook" class="cta yellow">LOOKBOOK →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal">
+    <!-- 사진은 아래 URL을 실제 상품/착용컷으로 교체하면 됩니다. -->
+    <div class="hero-photo">
+      <img src="hamo-look-1.jpeg" alt="hamo.closet look">
+    </div>
+
+    <div class="hero-card">
+      <small>HAMO NOTE · 01</small>
+      <strong>MY CLOSET,<br>MY RULES.</strong>
+      <span>내 옷장은 내가 정해.</span>
+    </div>
+
+    <div class="hero-badge">HAMO<br>LOVE<br>YOUR<br>STYLE</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>HAMO.CLOSET</span>
+    <span class="heart">♥</span>
+    <span>아무렴 어때</span>
+    <span>WEAR WHAT YOU LOVE</span>
+    <span>HAMO.CLOSET</span>
+    <span class="heart">♥</span>
+    <span>아무렴 어때</span>
+    <span>WEAR WHAT YOU LOVE</span>
+    <span>HAMO.CLOSET</span>
+    <span class="heart">♥</span>
+    <span>아무렴 어때</span>
+    <span>WEAR WHAT YOU LOVE</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="shop">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-title">YOUR<br><span>CLOSET</span></div>
+      <div class="section-sub">오늘은 어떤 옷을 입을까요?</div>
+    </div>
+  </div>
+
+  <div class="category-wrap">
+    <a class="category reveal" href="#new">
+      <h3>TOPS</h3>
+      <p>가볍게, 자유롭게</p>
+      <span>01</span>
+    </a>
+    <a class="category reveal" href="#new">
+      <h3>DRESSES</h3>
+      <p>오늘의 나를 더 예쁘게</p>
+      <span>02</span>
+    </a>
+    <a class="category reveal" href="#new">
+      <h3>BOTTOMS</h3>
+      <p>편안함까지 나답게</p>
+      <span>03</span>
+    </a>
+    <a class="category reveal" href="#new">
+      <h3>ACCESSORIES</h3>
+      <p>작은 포인트, 큰 분위기</p>
+      <span>04</span>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="new">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-title">NEW<br>ARRIVALS</div>
+      <div class="section-sub">새로운 옷들이 도착했어요.</div>
+    </div>
+    <div class="section-sub">01 / 04</div>
+  </div>
+
+  <div class="products">
+    <article class="product reveal" data-product="dress">
+  <div class="product-photo">
+    <span class="product-tag tag-pink">NEW</span>
+    <img src="hamo-look-2.jpeg" alt="리본 레이어드 원피스">
+    <button class="quick-add" type="button" aria-label="Add 리본 레이어드 원피스 to cart">+</button>
+  </div>
+  <div class="product-info">
+    <div class="product-name">리본 레이어드 원피스</div>
+    <div class="product-desc">Vintage mood · Ivory</div>
+    <div class="product-price">₩59,000</div>
+    <button class="view-product" type="button">상품 보기 · 商品を見る</button>
+  </div>
+</article>
+
+    <article class="product reveal" data-product="cardigan">
+  <div class="product-photo">
+    <span class="product-tag tag-pink">BEST</span>
+    <img src="hamo-look-3.jpeg" alt="소프트 민트 가디건">
+    <button class="quick-add" type="button" aria-label="Add 소프트 민트 가디건 to cart">+</button>
+  </div>
+  <div class="product-info">
+    <div class="product-name">소프트 민트 가디건</div>
+    <div class="product-desc">Soft knit · Mint</div>
+    <div class="product-price">₩45,000</div>
+    <button class="view-product" type="button">상품 보기 · 商品を見る</button>
+  </div>
+</article>
+
+    <article class="product reveal" data-product="skirt">
+  <div class="product-photo">
+    <span class="product-tag tag-pink">NEW</span>
+    <img src="hamo-look-4.jpeg" alt="체크 레이어드 스커트">
+    <button class="quick-add" type="button" aria-label="Add 체크 레이어드 스커트 to cart">+</button>
+  </div>
+  <div class="product-info">
+    <div class="product-name">체크 레이어드 스커트</div>
+    <div class="product-desc">Daily vintage · Brown</div>
+    <div class="product-price">₩42,000</div>
+    <button class="view-product" type="button">상품 보기 · 商品を見る</button>
+  </div>
+</article>
+
+    <article class="product reveal" data-product="blouse">
+  <div class="product-photo">
+    <span class="product-tag tag-pink">10% OFF</span>
+    <img src="hamo-look-5.jpeg" alt="레이스 셔링 블라우스">
+    <button class="quick-add" type="button" aria-label="Add 레이스 셔링 블라우스 to cart">+</button>
+  </div>
+  <div class="product-info">
+    <div class="product-name">레이스 셔링 블라우스</div>
+    <div class="product-desc">Natural · Cream</div>
+    <div class="product-price">₩39,600 <del>₩44,000</del></div>
+    <button class="view-product" type="button">상품 보기 · 商品を見る</button>
+  </div>
+</article>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-title reveal">
+      <div class="tiny">ABOUT HAMO.CLOSET</div>
+      <h2>WHAT IS<br><span style="color:#e9a9c0">HAMO?</span></h2>
+      <div class="quote">“아무렴 어때.”</div>
+    </div>
+
+    <div class="about-copy">
+
+      <article class="about-card reveal">
+        <h3>01 · ‘하모’에서 시작된 이름</h3>
+        <div class="ko">
+          hamo.closet은 경상도 사투리 <strong>‘하모’</strong>에서 시작된 이름입니다.
+          ‘하모’는 ‘아무렴’, ‘그럼’이라는 의미를 가진 말로,
+          타인의 시선보다 내가 좋아하는 것을 선택하는 마음을 담고 있습니다.
+        </div>
+        <div class="language-label">日本語訳</div>
+        <div class="jp">
+          hamo.closetという名前は、韓国・慶尚道の方言「하모（ハモ）」から生まれました。
+          「하모」は「まあいいじゃん」「そうだよ」というニュアンスを持つ言葉です。
+          周りの目よりも、自分が好きなものを選ぶ気持ちを込めています。
+        </div>
+      </article>
+
+      <article class="about-card reveal">
+        <h3>02 · “내가 무엇을 입던, 아무렴 어때.”</h3>
+        <div class="ko">
+          hamo.closet은
+          <strong>“내가 무엇을 입던 아무렴 어때”</strong>라는 생각에서 출발했습니다.
+          남들이 어떻게 생각할지 고민하기보다,
+          내가 좋아하는 옷을 마음껏 고르고,
+          내가 원하는 모습으로 자유롭게 입는 것.
+          hamo.closet은 그런 당신의 옷장입니다.
+        </div>
+        <div class="language-label">日本語訳</div>
+        <div class="jp">
+          hamo.closetは「私が何を着たって、まあいいじゃん」という思いから始まりました。
+          人にどう思われるかを気にするより、
+          自分が好きな服を思いきり選び、
+          自分らしい姿で自由に着ること。
+          hamo.closetは、そんなあなたのためのクローゼットです。
+        </div>
+      </article>
+
+      <article class="about-card reveal">
+        <h3>03 · 모두를 위한 사이즈</h3>
+        <div class="ko">
+          사이즈에 대한 고민이나 획일적인 기준에서 벗어나
+          <strong>XS부터 4XL까지</strong> 다양한 사이즈의 의류를 선보이며,
+          더 많은 사람들이 자신이 좋아하는 스타일을 자유롭게 즐길 수 있도록 하는 것을 목표로 합니다.
+        </div>
+        <div class="language-label">日本語訳</div>
+        <div class="jp">
+          サイズに関する悩みや、画一的な基準から離れ、
+          XSから4XLまで幅広いサイズの服を展開します。
+          より多くの人が、自分の好きなスタイルを自由に楽しめることを目指しています。
+        </div>
+      </article>
+
+      <article class="about-card reveal">
+        <h3>04 · HAMO.CLOSET</h3>
+        <div class="ko">
+          남의 시선은 아무렴 어때.
+          내가 좋아하는 옷을 입는 것, 그게 제일 중요하니까.
+        </div>
+        <div class="language-label">日本語訳</div>
+        <div class="jp">
+          人の目なんて、まあいいじゃん。
+
+          自分が好きな服を着ること。
+          それが一番大切だから。
+        </div>
+      </article>
+
+      <div class="about-sign reveal">your closet, your rules. ♡</div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE -->
+<section class="size-banner">
+  <div class="reveal">
+    <h2>FROM XS<br>TO 4XL.</h2>
+  </div>
+  <div class="reveal">
+    <p>
+      사이즈 때문에 좋아하는 옷을 포기하지 않도록.<br>
+      더 많은 사람들이 자기만의 스타일을 자유롭게 입을 수 있도록 준비했습니다.
+    </p>
+    <div class="size-list">
+      <span class="size">XS</span>
+      <span class="size">S</span>
+      <span class="size">M</span>
+      <span class="size">L</span>
+      <span class="size">XL</span>
+      <span class="size">2XL</span>
+      <span class="size" style="background:#f7e5a6">3XL</span>
+      <span class="size" style="background:#e7d7cf">4XL</span>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section id="lookbook">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-title">HAMO<br><span>LOOKBOOK</span></div>
+      <div class="section-sub">오늘의 옷, 오늘의 나.</div>
+    </div>
+    <div class="section-sub">02 / 06</div>
+  </div>
+
+  <div class="lookbook-grid">
+    <div class="look tall reveal">
+      <img src="hamo-look-1.jpeg" alt="Hamo lookbook 1">
+      <div class="look-caption">
+        <strong>SOFT MORNING</strong>
+        <small>가볍게 시작하는 하루</small>
+      </div>
+    </div>
+
+    <div class="look reveal">
+      <img src="hamo-look-2.jpeg" alt="Hamo lookbook 2">
+      <div class="look-caption">
+        <strong>WEEKEND WALK</strong>
+        <small>주말의 작은 산책</small>
+      </div>
+    </div>
+
+    <div class="look reveal">
+      <img src="hamo-look-3.jpeg" alt="Hamo lookbook 3">
+      <div class="look-caption">
+        <strong>JUST MY STYLE</strong>
+        <small>내가 좋아하는 모습</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="reveal">
+    <h2>OPEN YOUR CLOSET.</h2>
+    <p>
+      새로운 옷과 작은 이야기들을 가장 먼저 만나보세요.
+      hamo.closet의 다음 옷장을 열어드립니다.
+    </p>
+    <form class="news-form" id="newsForm">
+      <input type="email" placeholder="your@email.com" required>
+      <button type="submit">JOIN HAMO →</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">
+      hamo<span class="dot">.</span><br>closet
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>SHOP</h4>
+        <a href="#new">New Arrivals</a>
+        <a href="#shop">Tops</a>
+        <a href="#shop">Dresses</a>
+        <a href="#shop">Bottoms</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>HAMO</h4>
+        <a href="#about">Our Story</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#about">Size Guide</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>FOLLOW</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 HAMO.CLOSET</span>
+    <span>내가 무엇을 입던, 아무렴 어때.</span>
+  </div>
+</footer>
+
+<script>
+/* =========================
+   CLOSET OPENING
+========================= */
+const intro = document.getElementById("closetIntro");
+
+intro.addEventListener("click", () => {
+  if (!intro.classList.contains("open")) {
+    intro.classList.add("open");
+    document.body.classList.remove("locked");
+  }
+});
+
+/* =========================
+   HEADER
+========================= */
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+const reveals = document.querySelectorAll(".reveal");
+
+const revealOnScroll = () => {
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      el.classList.add("active");
+    }
+  });
+};
+
+window.addEventListener("scroll", revealOnScroll);
+setTimeout(revealOnScroll, 400);
+
+/* =========================
+   MOBILE MENU
+========================= */
+const menuBtn = document.getElementById("menuBtn");
+const mobileNav = document.getElementById("mobileNav");
+
+menuBtn.addEventListener("click", () => {
+  mobileNav.classList.toggle("open");
+  menuBtn.textContent = mobileNav.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".mobile-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    mobileNav.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+/* =========================
+   NEWSLETTER DEMO
+========================= */
+document.getElementById("newsForm").addEventListener("submit", e => {
+  e.preventDefault();
+  alert("HAMO.CLOSET에 오신 것을 환영해요 ♡");
+});
+
+/* =========================
+   HAMO SHOP DATA
+========================= */
+
+const shopProducts = {
+  dress: {
+    name: "리본 레이어드 원피스",
+    jp: "リボンレイヤードワンピース",
+    desc: "Vintage mood · Ivory",
+    price: 59000,
+    image: "hamo-look-2.jpeg",
+    tag: "NEW"
+  },
+  cardigan: {
+    name: "소프트 민트 가디건",
+    jp: "ソフトミントカーディガン",
+    desc: "Soft knit · Mint",
+    price: 45000,
+    image: "hamo-look-3.jpeg",
+    tag: "BEST"
+  },
+  skirt: {
+    name: "체크 레이어드 스커트",
+    jp: "チェックレイヤードスカート",
+    desc: "Daily vintage · Brown",
+    price: 42000,
+    image: "hamo-look-4.jpeg",
+    tag: "NEW"
+  },
+  blouse: {
+    name: "레이스 셔링 블라우스",
+    jp: "レースシャーリングブラウス",
+    desc: "Natural · Cream",
+    price: 39600,
+    image: "hamo-look-5.jpeg",
+    tag: "10% OFF"
+  }
+};
+
+let cart = JSON.parse(localStorage.getItem("hamoCart") || "[]");
+let selectedProduct = null;
+let selectedSize = "M";
+let selectedQty = 1;
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const searchBtn = document.getElementById("searchBtn");
+const searchOverlay = document.getElementById("searchOverlay");
+const searchClose = document.getElementById("searchClose");
+const searchInput = document.getElementById("searchInput");
+const searchSubmit = document.getElementById("searchSubmit");
+const searchResults = document.getElementById("searchResults");
+
+const cartBtn = document.getElementById("cartBtn");
+const cartDrawer = document.getElementById("cartDrawer");
+const cartClose = document.getElementById("cartClose");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const cartItems = document.getElementById("cartItems");
+const cartEmpty = document.getElementById("cartEmpty");
+const cartTotal = document.getElementById("cartTotal");
+const cartCount = document.getElementById("cartCount");
+
+const productModal = document.getElementById("productModal");
+const productClose = document.getElementById("productClose");
+const modalImage = document.getElementById("modalImage");
+const modalTag = document.getElementById("modalTag");
+const modalName = document.getElementById("modalName");
+const modalDesc = document.getElementById("modalDesc");
+const modalPrice = document.getElementById("modalPrice");
+const sizeOptions = document.getElementById("sizeOptions");
+const qtyValue = document.getElementById("qtyValue");
+
+const checkoutModal = document.getElementById("checkoutModal");
+const checkoutClose = document.getElementById("checkoutClose");
+const checkoutSummary = document.getElementById("checkoutSummary");
+const checkoutTotal = document.getElementById("checkoutTotal");
+
+
+/* =========================
+   FORMAT PRICE
+========================= */
+
+function won(value){
+  return "₩" + value.toLocaleString("ko-KR");
+}
+
+
+/* =========================
+   SAVE CART
+========================= */
+
+function saveCart(){
+  localStorage.setItem("hamoCart", JSON.stringify(cart));
+}
+
+
+/* =========================
+   OPEN / CLOSE SEARCH
+========================= */
+
+function openSearch(){
+  searchOverlay.classList.add("open");
+  searchOverlay.setAttribute("aria-hidden","false");
+  setTimeout(() => searchInput.focus(), 150);
+  renderSearchResults("");
+}
+
+function closeSearch(){
+  searchOverlay.classList.remove("open");
+  searchOverlay.setAttribute("aria-hidden","true");
+}
+
+searchBtn.addEventListener("click", openSearch);
+searchClose.addEventListener("click", closeSearch);
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function renderSearchResults(query){
+
+  const q = query.trim().toLowerCase();
+
+  const matches = Object.entries(shopProducts).filter(([id,p]) => {
+
+    const text =
+      `${p.name} ${p.jp} ${p.desc} ${id}`.toLowerCase();
+
+    return text.includes(q);
+
+  });
+
+  if(!matches.length){
+
+    searchResults.innerHTML =
+      `<div class="search-no-result">
+        검색 결과가 없어요.<br>
+        「${query}」に一致する商品がありません。
+      </div>`;
+
+    return;
+  }
+
+  searchResults.innerHTML =
+    matches.map(([id,p]) => `
+      <div class="search-result" data-search-product="${id}">
+        <img src="${p.image}" alt="${p.name}">
+        <div>
+          <strong>${p.name}</strong>
+          <span>${p.jp}</span>
+          <span>${won(p.price)}</span>
+        </div>
+      </div>
+    `).join("");
+
+  document.querySelectorAll("[data-search-product]").forEach(item => {
+    item.addEventListener("click", () => {
+      closeSearch();
+      openProduct(item.dataset.searchProduct);
+    });
+  });
+}
+
+searchInput.addEventListener("input", e => {
+  renderSearchResults(e.target.value);
+});
+
+searchSubmit.addEventListener("click", () => {
+  renderSearchResults(searchInput.value);
+});
+
+
+/* =========================
+   PRODUCT MODAL
+========================= */
+
+function openProduct(id){
+
+  selectedProduct = id;
+  selectedSize = "M";
+  selectedQty = 1;
+
+  const p = shopProducts[id];
+
+  modalImage.src = p.image;
+  modalImage.alt = p.name;
+  modalTag.textContent = p.tag;
+  modalName.innerHTML =
+    `${p.name}<br><small style="font-size:12px;color:#8a7669">${p.jp}</small>`;
+  modalDesc.textContent = p.desc;
+  modalPrice.textContent = won(p.price);
+  qtyValue.textContent = selectedQty;
+
+  sizeOptions.querySelectorAll("button").forEach(btn => {
+    btn.classList.toggle(
+      "selected",
+      btn.textContent === selectedSize
+    );
+  });
+
+  productModal.classList.add("open");
+  productModal.setAttribute("aria-hidden","false");
+}
+
+function closeProduct(){
+  productModal.classList.remove("open");
+  productModal.setAttribute("aria-hidden","true");
+}
+
+productClose.addEventListener("click", closeProduct);
+
+document.querySelectorAll(".product").forEach(product => {
+
+  const id = product.dataset.product;
+
+  product.addEventListener("click", e => {
+
+    if(e.target.closest(".quick-add")){
+      addToCart(id, "M", 1);
+      return;
+    }
+
+    openProduct(id);
+
+  });
+
+});
+
+document.querySelectorAll(".view-product").forEach(button => {
+
+  button.addEventListener("click", e => {
+
+    e.stopPropagation();
+
+    const id =
+      button.closest(".product").dataset.product;
+
+    openProduct(id);
+
+  });
+
+});
+
+
+/* =========================
+   SIZE
+========================= */
+
+sizeOptions.querySelectorAll("button").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    selectedSize = btn.textContent;
+
+    sizeOptions.querySelectorAll("button").forEach(b => {
+      b.classList.remove("selected");
+    });
+
+    btn.classList.add("selected");
+
+  });
+
+});
+
+
+/* =========================
+   QUANTITY
+========================= */
+
+document.getElementById("qtyMinus").addEventListener("click", () => {
+
+  selectedQty =
+    Math.max(1, selectedQty - 1);
+
+  qtyValue.textContent =
+    selectedQty;
+
+});
+
+document.getElementById("qtyPlus").addEventListener("click", () => {
+
+  selectedQty =
+    Math.min(10, selectedQty + 1);
+
+  qtyValue.textContent =
+    selectedQty;
+
+});
+
+
+/* =========================
+   ADD TO CART
+========================= */
+
+function addToCart(id, size = "M", qty = 1){
+
+  const p = shopProducts[id];
+
+  const existing =
+    cart.find(item =>
+      item.id === id &&
+      item.size === size
+    );
+
+  if(existing){
+
+    existing.qty += qty;
+
+  }else{
+
+    cart.push({
+      id,
+      size,
+      qty
+    });
+
+  }
+
+  saveCart();
+  renderCart();
+  updateCartCount();
+
+  closeProduct();
+  openCart();
+
+}
+
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+document
+  .getElementById("addCartBtn")
+  .addEventListener("click", () => {
+
+    if(!selectedProduct) return;
+
+    addToCart(
+      selectedProduct,
+      selectedSize,
+      selectedQty
+    );
+
+  });
+
+
+/* =========================
+   BUY NOW
+========================= */
+
+document
+  .getElementById("buyNowBtn")
+  .addEventListener("click", () => {
+
+    if(!selectedProduct) return;
+
+    addToCart(
+      selectedProduct,
+      selectedSize,
+      selectedQty
+    );
+
+    openCheckout();
+
+  });
+
+
+/* =========================
+   CART
+========================= */
+
+function updateCartCount(){
+
+  const count =
+    cart.reduce(
+      (sum,item) =>
+        sum + item.qty,
+      0
+    );
+
+  cartCount.textContent =
+    count;
+
+}
+
+
+function getCartTotal(){
+
+  return cart.reduce(
+    (sum,item) =>
+      sum +
+      shopProducts[item.id].price *
+      item.qty,
+    0
+  );
+
+}
+
+
+function renderCart(){
+
+  updateCartCount();
+
+  if(!cart.length){
+
+    cartItems.innerHTML = "";
+    cartEmpty.style.display = "flex";
+    cartTotal.textContent = "₩0";
+
+    return;
+
+  }
+
+  cartEmpty.style.display = "none";
+
+  cartItems.innerHTML =
+    cart.map((item,index) => {
+
+      const p =
+        shopProducts[item.id];
+
+      return `
+        <div class="cart-item">
+
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+          >
+
+          <div>
+
+            <div class="cart-item-name">
+              ${p.name}
+            </div>
+
+            <div class="cart-item-meta">
+              ${p.jp}<br>
+              SIZE · ${item.size}
+            </div>
+
+            <div class="cart-item-price">
+              ${won(p.price * item.qty)}
+            </div>
+
+            <div class="cart-item-controls">
+
+              <button
+                type="button"
+                data-cart-minus="${index}"
+              >−</button>
+
+              <span>${item.qty}</span>
+
+              <button
+                type="button"
+                data-cart-plus="${index}"
+              >＋</button>
+
+            </div>
+
+            <button
+              class="cart-remove"
+              type="button"
+              data-cart-remove="${index}"
+            >
+              삭제 · 削除
+            </button>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+  cartTotal.textContent =
+    won(getCartTotal());
+
+
+  document
+    .querySelectorAll("[data-cart-minus]")
+    .forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        const i =
+          Number(btn.dataset.cartMinus);
+
+        cart[i].qty--;
+
+        if(cart[i].qty <= 0){
+          cart.splice(i,1);
+        }
+
+        saveCart();
+        renderCart();
+
+      });
+
+    });
+
+
+  document
+    .querySelectorAll("[data-cart-plus]")
+    .forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        const i =
+          Number(btn.dataset.cartPlus);
+
+        cart[i].qty =
+          Math.min(
+            10,
+            cart[i].qty + 1
+          );
+
+        saveCart();
+        renderCart();
+
+      });
+
+    });
+
+
+  document
+    .querySelectorAll("[data-cart-remove]")
+    .forEach(btn => {
+
+      btn.addEventListener("click", () => {
+
+        const i =
+          Number(btn.dataset.cartRemove);
+
+        cart.splice(i,1);
+
+        saveCart();
+        renderCart();
+
+      });
+
+    });
+
+}
+
+
+function openCart(){
+
+  cartDrawer.classList.add("open");
+  drawerBackdrop.classList.add("open");
+  cartDrawer.setAttribute("aria-hidden","false");
+
+}
+
+
+function closeCart(){
+
+  cartDrawer.classList.remove("open");
+  drawerBackdrop.classList.remove("open");
+  cartDrawer.setAttribute("aria-hidden","true");
+
+}
+
+
+cartBtn.addEventListener("click", openCart);
+cartClose.addEventListener("click", closeCart);
+drawerBackdrop.addEventListener("click", closeCart);
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function openCheckout(){
+
+  if(!cart.length){
+
+    alert(
+      "장바구니가 비어 있어요.\nカートが空です。"
+    );
+
+    return;
+
+  }
+
+  closeCart();
+
+  checkoutSummary.innerHTML =
+    cart.map(item => {
+
+      const p =
+        shopProducts[item.id];
+
+      return `
+        <div class="checkout-line">
+
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+          >
+
+          <div>
+            <strong>${p.name}</strong><br>
+            SIZE ${item.size} · QTY ${item.qty}
+          </div>
+
+          <strong>
+            ${won(p.price * item.qty)}
+          </strong>
+
+        </div>
+      `;
+
+    }).join("");
+
+  checkoutTotal.textContent =
+    won(getCartTotal());
+
+  checkoutModal.classList.add("open");
+  checkoutModal.setAttribute("aria-hidden","false");
+
+}
+
+function closeCheckout(){
+
+  checkoutModal.classList.remove("open");
+  checkoutModal.setAttribute("aria-hidden","true");
+
+}
+
+document
+  .getElementById("checkoutBtn")
+  .addEventListener("click", openCheckout);
+
+checkoutClose.addEventListener("click", closeCheckout);
+
+
+/* =========================
+   PLACE ORDER
+========================= */
+
+document
+  .getElementById("placeOrderBtn")
+  .addEventListener("click", () => {
+
+    alert(
+      "주문이 완료되었습니다 ♡\n\n" +
+      "포트폴리오용 데모이므로 실제 결제는 이루어지지 않습니다.\n\n" +
+      "ご注文ありがとうございます。\n" +
+      "これはポートフォリオ用のデモ画面です。"
+    );
+
+    cart = [];
+
+    saveCart();
+    renderCart();
+    closeCheckout();
+
+  });
+
+
+/* =========================
+   ESC KEY
+========================= */
+
+document.addEventListener("keydown", e => {
+
+  if(e.key !== "Escape") return;
+
+  closeSearch();
+  closeProduct();
+  closeCheckout();
+  closeCart();
+
+});
+
+
+
+/* =========================
+   LANGUAGE BUTTON
+========================= */
+const langBtn = document.getElementById("langBtn");
+let langMode = "KR";
+
+if (langBtn) {
+  langBtn.addEventListener("click", () => {
+    langMode = langMode === "KR" ? "JP" : "KR";
+    langBtn.textContent = langMode === "KR" ? "KR / JP" : "JP / KR";
+
+    const quote = document.querySelector(".about-title .quote");
+    if (quote) {
+      quote.textContent =
+        langMode === "KR"
+          ? "“아무렴 어때.”"
+          : "「まあ、いいじゃん。」";
+    }
+  });
+}
+
+/* =========================
+   INITIAL CART
+========================= */
+
+renderCart();
+updateCartCount();
+
+</script>
+
+
+<!-- ==================================================
+     HAMO SHOP UI
+================================================== -->
+
+<div class="search-overlay" id="searchOverlay" aria-hidden="true">
+  <div class="search-panel">
+    <button class="overlay-close" id="searchClose" type="button">×</button>
+    <div class="overlay-kicker">HAMO.CLOSET SEARCH</div>
+    <h2>찾고 싶은 옷을 검색해보세요.</h2>
+    <p>探したいアイテムを検索できます。</p>
+    <div class="search-field">
+      <input id="searchInput" type="search" placeholder="dress / cardigan / 원피스 / 가디건..." autocomplete="off">
+      <button id="searchSubmit" type="button">SEARCH</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <span class="drawer-kicker">YOUR CLOSET</span>
+      <h2>SHOPPING BAG</h2>
+    </div>
+    <button class="overlay-close" id="cartClose" type="button">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems"></div>
+
+  <div class="cart-empty" id="cartEmpty">
+    <div class="cart-empty-icon">♡</div>
+    <strong>아직 담긴 상품이 없어요.</strong>
+    <span>カートに商品を追加してみてください。</span>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>TOTAL / 合計</span>
+      <strong id="cartTotal">₩0</strong>
+    </div>
+    <button class="checkout-btn shape-heart" id="checkoutBtn" type="button">구매 화면으로 → 購入画面へ</button>
+  </div>
+</aside>
+
+<div class="product-modal" id="productModal" aria-hidden="true">
+  <div class="product-modal-card">
+    <button class="overlay-close modal-close" id="productClose" type="button">×</button>
+
+    <div class="product-modal-image">
+      <img id="modalImage" src="" alt="">
+    </div>
+
+    <div class="product-modal-info">
+      <span class="modal-tag" id="modalTag">NEW</span>
+      <h2 id="modalName"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-price" id="modalPrice"></div>
+
+      <div class="option-title">SIZE / 사이즈</div>
+      <div class="size-options" id="sizeOptions">
+        <button type="button">XS</button>
+        <button type="button">S</button>
+        <button type="button" class="selected">M</button>
+        <button type="button">L</button>
+        <button type="button">XL</button>
+        <button type="button">2XL</button>
+        <button type="button">3XL</button>
+        <button type="button">4XL</button>
+      </div>
+
+      <div class="option-title">QUANTITY / 수량</div>
+      <div class="quantity">
+        <button type="button" id="qtyMinus">−</button>
+        <span id="qtyValue">1</span>
+        <button type="button" id="qtyPlus">＋</button>
+      </div>
+
+      <button class="add-cart-btn shape-fish" id="addCartBtn" type="button">
+        장바구니에 담기 · カートに追加
+      </button>
+
+      <button class="buy-now-btn shape-star" id="buyNowBtn" type="button">
+        바로 구매하기 · 今すぐ購入
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+  <div class="checkout-card">
+    <button class="overlay-close" id="checkoutClose" type="button">×</button>
+    <div class="overlay-kicker">HAMO.CLOSET CHECKOUT</div>
+    <h2>YOUR ORDER</h2>
+    <p class="checkout-sub">購入内容を確認してください。</p>
+
+    <div id="checkoutSummary"></div>
+
+    <div class="checkout-total">
+      <span>TOTAL / 合計</span>
+      <strong id="checkoutTotal">₩0</strong>
+    </div>
+
+    <div class="checkout-form">
+      <label>
+        이름 / お名前
+        <input type="text" placeholder="Souta Suzuki">
+      </label>
+      <label>
+        이메일 / メールアドレス
+        <input type="email" placeholder="you@example.com">
+      </label>
+      <label>
+        배송지 / お届け先
+        <input type="text" placeholder="배송지 / 配送先">
+      </label>
+    </div>
+
+    <button class="place-order-btn shape-star" id="placeOrderBtn" type="button">
+      주문하기 · 注文を確定する
+    </button>
+
+    <small class="demo-note">
+      ※ 포트폴리오용 데모 결제 화면입니다.
+      / ポートフォリオ用のデモ購入画面です。
+    </small>
+  </div>
+</div>
+
+</body>
+</html>
